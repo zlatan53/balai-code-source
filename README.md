@@ -46,3 +46,8 @@ Un seul exécutable : nommé `BalaiSetup.exe`, il s'installe (`install.rs`).
   Windows) compte deux fois.
 - Sans droits administrateur, certains dossiers ne sont pas mesurés.
 - La date du dernier lancement d'un jeu vient de Windows. Sans elle, Balai se rabat sur les dates des fichiers.
+
+## Licence
+
+[GPL-3.0](LICENSE) : tu peux utiliser, modifier et partager ce code ; une version modifiée que tu distribues
+doit rester sous la même licence, avec son code source.
