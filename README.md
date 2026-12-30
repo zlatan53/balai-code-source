@@ -14,6 +14,38 @@ Lancer `BalaiSetup.exe`. Pas besoin de droits administrateur. L'installateur n'e
 payant : Windows peut afficher « Windows a protégé votre ordinateur » (Informations complémentaires, puis
 Exécuter quand même). Désinstaller : Paramètres de Windows, Applications installées.
 
+## Compiler soi-même
+
+Pour ne pas dépendre de l'installateur tout fait. Il faut Windows 10 ou 11, plusieurs Go libres et un peu de patience.
+
+1. Installer les outils, une seule fois, dans PowerShell (Rust, Git et le compilateur C++ de Microsoft) :
+
+   ```powershell
+   winget install -e --id Rustlang.Rustup
+   winget install -e --id Git.Git
+   winget install -e --id Microsoft.VisualStudio.BuildTools --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+   ```
+
+2. Fermer PowerShell, le rouvrir, puis récupérer le code :
+
+   ```powershell
+   git clone https://github.com/zlatan53/balai-code-source.git
+   cd balai-code-source
+   ```
+
+3. Compiler, puis lancer l'installateur obtenu :
+
+   ```powershell
+   cargo build --locked --profile dist -p balai
+   Copy-Item target\dist\balai.exe target\dist\BalaiSetup.exe
+   .\target\dist\BalaiSetup.exe
+   ```
+
+Si Rust est déjà installé : `rustup update` (version 1.96 au moins). Pour mettre à jour Balai : `git pull`, puis l'étape 3.
+
+Le « Contrôle intelligent des applications » de Windows 11, s'il est activé, peut aussi bloquer un programme compilé
+sur le PC, car il n'est pas signé.
+
 ## Développer
 
 - Lancer : `cargo run --release`
